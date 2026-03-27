@@ -1,0 +1,48 @@
+<%- include('../partials/header', {active:'equipment', title:'Equipment'}) %>
+<div class="page-header">
+  <div><div class="page-title">EQUIPMENT</div><div class="page-sub">Track and manage gym assets</div></div>
+  <a href="/equipment/add" class="btn-primary">+ ADD EQUIPMENT</a>
+</div>
+
+<form method="GET" class="filter-bar">
+  <select name="category" class="form-input filter-select">
+    <option value="">All Categories</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.category %>" <%=category===c.category?'selected':''%>><%= c.category %></option>
+    <% }) %>
+  </select>
+  <button type="submit" class="btn-primary">FILTER</button>
+  <a href="/equipment" class="btn-secondary">RESET</a>
+</form>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr><th>NAME</th><th>CATEGORY</th><th>BRAND</th><th>CONDITION</th><th>LAST MAINT.</th><th>NEXT MAINT.</th><th>ACTIONS</th></tr>
+    </thead>
+    <tbody>
+      <% equipment.forEach(e => { %>
+      <tr>
+        <td><strong><%= e.name %></strong></td>
+        <td><span class="badge badge-info"><%= e.category %></span></td>
+        <td class="text-muted"><%= e.brand || '—' %></td>
+        <td><span class="badge badge-condition-<%= e.condition_status.toLowerCase().replace(/\s+/g,'-') %>"><%= e.condition_status %></span></td>
+        <td class="text-muted"><%= e.last_maintenance_date ? new Date(e.last_maintenance_date).toLocaleDateString('en-IN') : '—' %></td>
+        <td class="<%= e.next_maintenance_date && new Date(e.next_maintenance_date) < new Date() ? 'text-red' : '' %>">
+          <%= e.next_maintenance_date ? new Date(e.next_maintenance_date).toLocaleDateString('en-IN') : '—' %>
+        </td>
+        <td class="actions-cell">
+          <a href="/equipment/<%= e.equipment_id %>/edit" class="btn-icon" title="Edit">✏️</a>
+          <form action="/equipment/<%= e.equipment_id %>?_method=DELETE" method="POST" style="display:inline" onsubmit="return confirm('Remove this equipment?')">
+            <button type="submit" class="btn-icon" title="Delete">🗑️</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+      <% if (equipment.length === 0) { %>
+        <tr><td colspan="7" class="empty-state">No equipment found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

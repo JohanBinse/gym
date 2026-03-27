@@ -1,0 +1,38 @@
+<%- include('../partials/header', {active:'plans', title:'Edit Plan'}) %>
+<div class="page-header">
+  <div><div class="page-title">EDIT PLAN</div><div class="page-sub"><%= plan.plan_name %></div></div>
+  <a href="/plans" class="btn-secondary">← BACK</a>
+</div>
+<div class="card form-card">
+  <form action="/plans/<%= plan.plan_id %>?_method=PUT" method="POST">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">PLAN NAME *</label>
+        <input type="text" name="plan_name" class="form-input" required value="<%= plan.plan_name %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">DURATION (months) *</label>
+        <input type="number" name="duration_months" class="form-input" required min="1" value="<%= plan.duration_months %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PRICE (₹) *</label>
+        <input type="number" name="price" class="form-input" required step="0.01" min="0" value="<%= plan.price %>">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">DESCRIPTION</label>
+      <textarea name="description" class="form-input form-textarea"><%= plan.description || '' %></textarea>
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;" class="form-label">
+        <input type="checkbox" name="is_active" value="1" <%=plan.is_active?'checked':''%> style="width:auto;">
+        PLAN IS ACTIVE
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">SAVE CHANGES</button>
+      <a href="/plans" class="btn-secondary">CANCEL</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

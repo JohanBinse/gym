@@ -1,0 +1,83 @@
+<%- include('../partials/header', {active:'payments', title:'Payments'}) %>
+<div class="page-header">
+  <div><div class="page-title">PAYMENTS</div><div class="page-sub">Financial transactions log</div></div>
+</div>
+
+<div class="attendance-top">
+  <div class="card" style="flex:1.4">
+    <div class="card-title" style="margin-bottom:1.2rem;">💳 RECORD PAYMENT</div>
+    <form action="/payments" method="POST">
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">MEMBER *</label>
+          <select name="member_id" class="form-input" required>
+            <option value="">Select member</option>
+            <% members.forEach(m => { %>
+              <option value="<%= m.member_id %>"><%= m.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">AMOUNT (₹) *</label>
+          <input type="number" name="amount" class="form-input" required step="0.01" min="1" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">PAYMENT TYPE *</label>
+          <select name="payment_type" class="form-input" required>
+            <option value="Membership">Membership</option>
+            <option value="Personal Training">Personal Training</option>
+            <option value="Locker">Locker</option>
+            <option value="Supplement">Supplement</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">PAYMENT METHOD *</label>
+          <select name="payment_method" class="form-input" required>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">REFERENCE NO.</label>
+          <input type="text" name="reference_number" class="form-input" placeholder="Transaction ID / ref">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">DESCRIPTION</label>
+        <input type="text" name="description" class="form-input" placeholder="Brief note about this payment">
+      </div>
+      <button type="submit" class="btn-primary">RECORD PAYMENT</button>
+    </form>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-header">
+    <div class="card-title">RECENT TRANSACTIONS</div>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>MEMBER</th><th>TYPE</th><th>AMOUNT</th><th>METHOD</th><th>DATE</th><th>STATUS</th></tr>
+    </thead>
+    <tbody>
+      <% payments.forEach((p, i) => { %>
+      <tr>
+        <td class="text-muted"><%= i+1 %></td>
+        <td><strong><%= p.member_name %></strong></td>
+        <td><span class="badge badge-info"><%= p.payment_type %></span></td>
+        <td class="text-red"><strong>₹<%= Number(p.amount).toLocaleString('en-IN') %></strong></td>
+        <td><%= p.payment_method %></td>
+        <td class="text-muted"><%= new Date(p.payment_date).toLocaleDateString('en-IN') %></td>
+        <td><span class="badge badge-<%= p.status.toLowerCase() %>"><%= p.status %></span></td>
+      </tr>
+      <% }) %>
+      <% if (payments.length === 0) { %>
+        <tr><td colspan="7" class="empty-state">No payments recorded yet.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

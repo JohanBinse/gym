@@ -1,0 +1,63 @@
+<%- include('../partials/header', {active:'members', title:'Members'}) %>
+<div class="page-header">
+  <div>
+    <div class="page-title">MEMBERS</div>
+    <div class="page-sub">Manage all gym members</div>
+  </div>
+  <a href="/members/add" class="btn-primary">+ ADD MEMBER</a>
+</div>
+
+<!-- Filters -->
+<form method="GET" class="filter-bar">
+  <input type="text" name="search" value="<%= search %>" placeholder="Search name or email..." class="form-input filter-input">
+  <select name="status" class="form-input filter-select">
+    <option value="">All Status</option>
+    <option value="Active" <%=status==='Active'?'selected':''%>>Active</option>
+    <option value="Inactive" <%=status==='Inactive'?'selected':''%>>Inactive</option>
+    <option value="Suspended" <%=status==='Suspended'?'selected':''%>>Suspended</option>
+  </select>
+  <button type="submit" class="btn-primary">FILTER</button>
+  <a href="/members" class="btn-secondary">RESET</a>
+</form>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr><th>ID</th><th>NAME</th><th>CONTACT</th><th>PLAN</th><th>TRAINER</th><th>AGE</th><th>STATUS</th><th>ACTIONS</th></tr>
+    </thead>
+    <tbody>
+      <% members.forEach(m => { %>
+      <tr>
+        <td class="text-muted">#<%= m.member_id %></td>
+        <td>
+          <div class="member-name-cell">
+            <div class="avatar-sm"><%= m.first_name.charAt(0) %></div>
+            <div>
+              <strong><%= m.first_name %> <%= m.last_name %></strong>
+              <div class="text-muted text-xs"><%= m.gender %></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div><%= m.email %></div>
+          <div class="text-muted text-xs"><%= m.phone %></div>
+        </td>
+        <td><%= m.plan_name || '—' %></td>
+        <td><%= m.trainer_name || '—' %></td>
+        <td><%= m.age %> yrs</td>
+        <td><span class="badge badge-<%= m.status.toLowerCase() %>"><%= m.status %></span></td>
+        <td class="actions-cell">
+          <a href="/members/<%= m.member_id %>/edit" class="btn-icon" title="Edit">✏️</a>
+          <form action="/members/<%= m.member_id %>?_method=DELETE" method="POST" style="display:inline" onsubmit="return confirm('Deactivate this member?')">
+            <button type="submit" class="btn-icon" title="Deactivate">🚫</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+      <% if (members.length === 0) { %>
+        <tr><td colspan="8" class="empty-state">No members found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

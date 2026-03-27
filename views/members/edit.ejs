@@ -1,0 +1,97 @@
+<%- include('../partials/header', {active:'members', title:'Edit Member'}) %>
+<div class="page-header">
+  <div>
+    <div class="page-title">EDIT MEMBER</div>
+    <div class="page-sub">#<%= member.member_id %> — <%= member.first_name %> <%= member.last_name %></div>
+  </div>
+  <a href="/members" class="btn-secondary">← BACK</a>
+</div>
+
+<div class="card form-card">
+  <form action="/members/<%= member.member_id %>?_method=PUT" method="POST">
+    <div class="form-section-title">PERSONAL INFORMATION</div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">FIRST NAME *</label>
+        <input type="text" name="first_name" class="form-input" required value="<%= member.first_name %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">LAST NAME *</label>
+        <input type="text" name="last_name" class="form-input" required value="<%= member.last_name %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">EMAIL *</label>
+        <input type="email" name="email" class="form-input" required value="<%= member.email %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PHONE *</label>
+        <input type="text" name="phone" class="form-input" required value="<%= member.phone %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">DATE OF BIRTH *</label>
+        <input type="date" name="date_of_birth" class="form-input" required value="<%= member.date_of_birth ? new Date(member.date_of_birth).toISOString().split('T')[0] : '' %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">GENDER *</label>
+        <select name="gender" class="form-input" required>
+          <option value="Male" <%=member.gender==='Male'?'selected':''%>>Male</option>
+          <option value="Female" <%=member.gender==='Female'?'selected':''%>>Female</option>
+          <option value="Other" <%=member.gender==='Other'?'selected':''%>>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">ADDRESS</label>
+      <textarea name="address" class="form-input form-textarea"><%= member.address || '' %></textarea>
+    </div>
+
+    <div class="form-section-title">MEMBERSHIP & STATUS</div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">STATUS</label>
+        <select name="status" class="form-input">
+          <option value="Active" <%=member.status==='Active'?'selected':''%>>Active</option>
+          <option value="Inactive" <%=member.status==='Inactive'?'selected':''%>>Inactive</option>
+          <option value="Suspended" <%=member.status==='Suspended'?'selected':''%>>Suspended</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">MEMBERSHIP PLAN</label>
+        <select name="plan_id" class="form-input">
+          <option value="">No plan</option>
+          <% plans.forEach(p => { %>
+            <option value="<%= p.plan_id %>" <%=member.plan_id===p.plan_id?'selected':''%>><%= p.plan_name %> — ₹<%= p.price %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ASSIGNED TRAINER</label>
+        <select name="assigned_trainer" class="form-input">
+          <option value="">No trainer</option>
+          <% trainers.forEach(t => { %>
+            <option value="<%= t.trainer_id %>" <%=member.assigned_trainer===t.trainer_id?'selected':''%>><%= t.name %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section-title">EMERGENCY CONTACT</div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">CONTACT NAME</label>
+        <input type="text" name="emergency_contact" class="form-input" value="<%= member.emergency_contact || '' %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CONTACT PHONE</label>
+        <input type="text" name="emergency_phone" class="form-input" value="<%= member.emergency_phone || '' %>">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">SAVE CHANGES</button>
+      <a href="/members" class="btn-secondary">CANCEL</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

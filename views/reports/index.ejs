@@ -1,0 +1,163 @@
+<%- include('../partials/header', {active:'reports', title:'Reports'}) %>
+<div class="page-header">
+  <div><div class="page-title">REPORTS & ANALYTICS</div><div class="page-sub">Insights powered by SQL Views & Aggregate Functions</div></div>
+</div>
+
+<!-- Revenue by Month -->
+<div class="dashboard-grid" style="grid-template-columns:1fr 1fr;gap:1.5rem;">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem;">📊 REVENUE BY MONTH (Last 6 Months)</div>
+    <table class="table">
+      <thead><tr><th>MONTH</th><th>TRANSACTIONS</th><th>TOTAL REVENUE</th></tr></thead>
+      <tbody>
+        <% revenueByMonth.forEach(r => { %>
+        <tr>
+          <td><strong><%= r.month %></strong></td>
+          <td><%= r.txn_count %></td>
+          <td class="text-red"><strong>₹<%= Number(r.total).toLocaleString('en-IN') %></strong></td>
+        </tr>
+        <% }) %>
+        <% if(!revenueByMonth.length){ %><tr><td colspan="3" class="empty-state">No data</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem;">💰 REVENUE BY TYPE</div>
+    <table class="table">
+      <thead><tr><th>TYPE</th><th>COUNT</th><th>TOTAL</th></tr></thead>
+      <tbody>
+        <% revenueByType.forEach(r => { %>
+        <tr>
+          <td><span class="badge badge-info"><%= r.payment_type %></span></td>
+          <td><%= r.count %></td>
+          <td class="text-red"><strong>₹<%= Number(r.total).toLocaleString('en-IN') %></strong></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Members by Plan & Gender -->
+<div class="dashboard-grid" style="grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem;">🎫 MEMBERS BY PLAN</div>
+    <table class="table">
+      <thead><tr><th>PLAN</th><th>MEMBERS</th><th>PRICE</th></tr></thead>
+      <tbody>
+        <% membersByPlan.forEach(p => { %>
+        <tr>
+          <td><strong><%= p.plan_name %></strong></td>
+          <td><span class="badge badge-active"><%= p.count %></span></td>
+          <td class="text-muted">₹<%= Number(p.price).toLocaleString('en-IN') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem;">👥 GENDER DISTRIBUTION</div>
+    <% const total = genderDist.reduce((s,g)=>s+Number(g.count),0); %>
+    <% genderDist.forEach(g => { %>
+    <div style="margin-bottom:1rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+        <span><%= g.gender %></span>
+        <span class="text-red"><strong><%= g.count %></strong> (<%= Math.round(g.count/total*100) %>%)</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:<%= Math.round(g.count/total*100) %>%"></div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- Trainer Workload View -->
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title" style="margin-bottom:1rem;">🏋️ TRAINER WORKLOAD <span class="badge badge-info" style="margin-left:.5rem;font-size:.65rem;">SQL VIEW: v_trainer_workload</span></div>
+  <table class="table">
+    <thead><tr><th>TRAINER</th><th>SPECIALIZATION</th><th>ASSIGNED MEMBERS</th><th>TOTAL SESSIONS</th><th>COMPLETED</th><th>COMPLETION RATE</th></tr></thead>
+    <tbody>
+      <% trainerWorkload.forEach(t => { %>
+      <tr>
+        <td><strong><%= t.trainer_name %></strong></td>
+        <td class="text-muted"><%= t.specialization %></td>
+        <td><%= t.assigned_members %></td>
+        <td><%= t.total_sessions %></td>
+        <td><span class="text-red"><%= t.completed_sessions %></span></td>
+        <td>
+          <% const rate = t.total_sessions > 0 ? Math.round(t.completed_sessions/t.total_sessions*100) : 0; %>
+          <div class="progress-bar" style="min-width:80px;">
+            <div class="progress-fill" style="width:<%= rate %>%"></div>
+          </div>
+          <span class="text-xs text-muted"><%= rate %>%</span>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Attendance Summary View -->
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title" style="margin-bottom:1rem;">📅 MEMBER ATTENDANCE SUMMARY <span class="badge badge-info" style="margin-left:.5rem;font-size:.65rem;">SQL VIEW: v_member_attendance_summary</span></div>
+  <table class="table">
+    <thead><tr><th>MEMBER</th><th>TOTAL VISITS</th><th>AVG DURATION</th><th>LAST VISIT</th></tr></thead>
+    <tbody>
+      <% attendanceSummary.forEach(a => { %>
+      <tr>
+        <td><strong><%= a.member_name %></strong></td>
+        <td><span class="badge badge-active"><%= a.total_visits %></span></td>
+        <td><%= a.avg_duration_minutes ? Math.round(a.avg_duration_minutes) + ' min' : '—' %></td>
+        <td class="text-muted"><%= a.last_visit ? new Date(a.last_visit).toLocaleDateString('en-IN') : 'Never' %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Expiring Memberships View -->
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title" style="margin-bottom:1rem;">⏰ EXPIRING MEMBERSHIPS (Next 30 Days) <span class="badge badge-info" style="margin-left:.5rem;font-size:.65rem;">SQL VIEW: v_expiring_memberships</span></div>
+  <table class="table">
+    <thead><tr><th>MEMBER</th><th>CONTACT</th><th>PLAN</th><th>EXPIRY DATE</th><th>DAYS LEFT</th></tr></thead>
+    <tbody>
+      <% expiringMemberships.forEach(m => { %>
+      <tr>
+        <td><strong><%= m.member_name %></strong></td>
+        <td><div><%= m.email %></div><div class="text-muted text-xs"><%= m.phone %></div></td>
+        <td><%= m.plan_name %></td>
+        <td><%= new Date(m.end_date).toLocaleDateString('en-IN') %></td>
+        <td><span class="badge <%= m.days_remaining <= 7 ? 'badge-warn' : 'badge-info' %>"><%= m.days_remaining %> days</span></td>
+      </tr>
+      <% }) %>
+      <% if (!expiringMemberships.length) { %>
+        <tr><td colspan="5" class="empty-state">No memberships expiring in the next 30 days.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Audit Log -->
+<div class="card" style="margin-top:1.5rem;">
+  <div class="card-title" style="margin-bottom:1rem;">🔔 AUDIT LOG <span class="badge badge-info" style="margin-left:.5rem;font-size:.65rem;">TRIGGER GENERATED</span></div>
+  <table class="table">
+    <thead><tr><th>TIME</th><th>MEMBER</th><th>ACTION</th><th>DETAIL</th></tr></thead>
+    <tbody>
+      <% auditLog.forEach(l => { %>
+      <tr>
+        <td class="text-muted text-xs"><%= new Date(l.action_time).toLocaleString('en-IN') %></td>
+        <td><%= l.member_name || '—' %></td>
+        <td><span class="badge badge-<%= l.action.includes('PAYMENT') ? 'active' : 'info' %>"><%= l.action %></span></td>
+        <td class="text-muted"><%= l.action_detail %></td>
+      </tr>
+      <% }) %>
+      <% if (!auditLog.length) { %>
+        <tr><td colspan="4" class="empty-state">No audit events yet.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

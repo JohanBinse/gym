@@ -1,0 +1,90 @@
+<%- include('../partials/header', {active:'members', title:'Add Member'}) %>
+<div class="page-header">
+  <div>
+    <div class="page-title">ADD MEMBER</div>
+    <div class="page-sub">Register a new gym member</div>
+  </div>
+  <a href="/members" class="btn-secondary">← BACK</a>
+</div>
+
+<div class="card form-card">
+  <form action="/members" method="POST">
+    <div class="form-section-title">PERSONAL INFORMATION</div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">FIRST NAME *</label>
+        <input type="text" name="first_name" class="form-input" required placeholder="First name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">LAST NAME *</label>
+        <input type="text" name="last_name" class="form-input" required placeholder="Last name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">EMAIL *</label>
+        <input type="email" name="email" class="form-input" required placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PHONE *</label>
+        <input type="text" name="phone" class="form-input" required placeholder="10-digit number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">DATE OF BIRTH *</label>
+        <input type="date" name="date_of_birth" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">GENDER *</label>
+        <select name="gender" class="form-input" required>
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">ADDRESS</label>
+      <textarea name="address" class="form-input form-textarea" placeholder="Full address"></textarea>
+    </div>
+
+    <div class="form-section-title">MEMBERSHIP & TRAINER</div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">MEMBERSHIP PLAN</label>
+        <select name="plan_id" class="form-input">
+          <option value="">No plan</option>
+          <% plans.forEach(p => { %>
+            <option value="<%= p.plan_id %>"><%= p.plan_name %> — ₹<%= p.price %>/mo</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ASSIGNED TRAINER</label>
+        <select name="assigned_trainer" class="form-input">
+          <option value="">No trainer</option>
+          <% trainers.forEach(t => { %>
+            <option value="<%= t.trainer_id %>"><%= t.name %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section-title">EMERGENCY CONTACT</div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">CONTACT NAME</label>
+        <input type="text" name="emergency_contact" class="form-input" placeholder="Emergency contact name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CONTACT PHONE</label>
+        <input type="text" name="emergency_phone" class="form-input" placeholder="Emergency phone number">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">REGISTER MEMBER</button>
+      <a href="/members" class="btn-secondary">CANCEL</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,58 @@
+<%- include('../partials/header', {active:'equipment', title:'Add Equipment'}) %>
+<div class="page-header">
+  <div><div class="page-title">ADD EQUIPMENT</div><div class="page-sub">Register new gym asset</div></div>
+  <a href="/equipment" class="btn-secondary">← BACK</a>
+</div>
+<div class="card form-card">
+  <form action="/equipment" method="POST">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">EQUIPMENT NAME *</label>
+        <input type="text" name="name" class="form-input" required placeholder="e.g. Treadmill 4">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CATEGORY *</label>
+        <input type="text" name="category" class="form-input" required placeholder="e.g. Cardio, Strength">
+      </div>
+      <div class="form-group">
+        <label class="form-label">BRAND</label>
+        <input type="text" name="brand" class="form-input" placeholder="Manufacturer brand">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PURCHASE DATE</label>
+        <input type="date" name="purchase_date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PURCHASE PRICE (₹)</label>
+        <input type="number" name="purchase_price" class="form-input" step="0.01" min="0" placeholder="Cost in INR">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CONDITION *</label>
+        <select name="condition_status" class="form-input" required>
+          <option value="Excellent">Excellent</option>
+          <option value="Good" selected>Good</option>
+          <option value="Fair">Fair</option>
+          <option value="Needs Repair">Needs Repair</option>
+          <option value="Out of Service">Out of Service</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">LAST MAINTENANCE</label>
+        <input type="date" name="last_maintenance_date" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">NEXT MAINTENANCE</label>
+        <input type="date" name="next_maintenance_date" class="form-input">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">NOTES</label>
+      <textarea name="notes" class="form-input form-textarea" placeholder="Any additional notes..."></textarea>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">ADD EQUIPMENT</button>
+      <a href="/equipment" class="btn-secondary">CANCEL</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

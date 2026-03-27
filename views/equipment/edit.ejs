@@ -1,0 +1,56 @@
+<%- include('../partials/header', {active:'equipment', title:'Edit Equipment'}) %>
+<div class="page-header">
+  <div><div class="page-title">EDIT EQUIPMENT</div><div class="page-sub"><%= item.name %></div></div>
+  <a href="/equipment" class="btn-secondary">← BACK</a>
+</div>
+<div class="card form-card">
+  <form action="/equipment/<%= item.equipment_id %>?_method=PUT" method="POST">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">EQUIPMENT NAME *</label>
+        <input type="text" name="name" class="form-input" required value="<%= item.name %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CATEGORY *</label>
+        <input type="text" name="category" class="form-input" required value="<%= item.category %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">BRAND</label>
+        <input type="text" name="brand" class="form-input" value="<%= item.brand || '' %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PURCHASE DATE</label>
+        <input type="date" name="purchase_date" class="form-input" value="<%= item.purchase_date ? new Date(item.purchase_date).toISOString().split('T')[0] : '' %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PURCHASE PRICE (₹)</label>
+        <input type="number" name="purchase_price" class="form-input" step="0.01" value="<%= item.purchase_price || '' %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CONDITION *</label>
+        <select name="condition_status" class="form-input" required>
+          <% ['Excellent','Good','Fair','Needs Repair','Out of Service'].forEach(c => { %>
+            <option value="<%= c %>" <%=item.condition_status===c?'selected':''%>><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">LAST MAINTENANCE</label>
+        <input type="date" name="last_maintenance_date" class="form-input" value="<%= item.last_maintenance_date ? new Date(item.last_maintenance_date).toISOString().split('T')[0] : '' %>">
+      </div>
+      <div class="form-group">
+        <label class="form-label">NEXT MAINTENANCE</label>
+        <input type="date" name="next_maintenance_date" class="form-input" value="<%= item.next_maintenance_date ? new Date(item.next_maintenance_date).toISOString().split('T')[0] : '' %>">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">NOTES</label>
+      <textarea name="notes" class="form-input form-textarea"><%= item.notes || '' %></textarea>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">SAVE CHANGES</button>
+      <a href="/equipment" class="btn-secondary">CANCEL</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

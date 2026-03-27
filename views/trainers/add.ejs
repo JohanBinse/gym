@@ -1,0 +1,48 @@
+<%- include('../partials/header', {active:'trainers', title:'Add Trainer'}) %>
+<div class="page-header">
+  <div><div class="page-title">ADD TRAINER</div><div class="page-sub">Add a new coach to the team</div></div>
+  <a href="/trainers" class="btn-secondary">← BACK</a>
+</div>
+<div class="card form-card">
+  <form action="/trainers" method="POST">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">FIRST NAME *</label>
+        <input type="text" name="first_name" class="form-input" required placeholder="First name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">LAST NAME *</label>
+        <input type="text" name="last_name" class="form-input" required placeholder="Last name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">EMAIL *</label>
+        <input type="email" name="email" class="form-input" required placeholder="Work email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PHONE *</label>
+        <input type="text" name="phone" class="form-input" required placeholder="Phone number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SPECIALIZATION</label>
+        <input type="text" name="specialization" class="form-input" placeholder="e.g. Strength & Conditioning">
+      </div>
+      <div class="form-group">
+        <label class="form-label">YEARS OF EXPERIENCE</label>
+        <input type="number" name="experience_years" class="form-input" min="0" placeholder="Years">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SALARY (₹/month)</label>
+        <input type="number" name="salary" class="form-input" step="0.01" placeholder="Monthly salary">
+      </div>
+      <div class="form-group">
+        <label class="form-label">HIRE DATE *</label>
+        <input type="date" name="hire_date" class="form-input" required>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">ADD TRAINER</button>
+      <a href="/trainers" class="btn-secondary">CANCEL</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

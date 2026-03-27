@@ -1,0 +1,115 @@
+<%- include('../partials/header', {active:'dashboard', title:'Dashboard'}) %>
+<div class="page-header">
+  <div>
+    <div class="page-title">DASHBOARD</div>
+    <div class="page-sub">Welcome back, <%= user.name %>. Here's what's happening.</div>
+  </div>
+  <div class="page-date"><%= new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) %></div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stats-grid">
+  <div class="stat-card stat-red">
+    <div class="stat-icon">👥</div>
+    <div class="stat-value"><%= totalMembers %></div>
+    <div class="stat-label">ACTIVE MEMBERS</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🏋️</div>
+    <div class="stat-value"><%= totalTrainers %></div>
+    <div class="stat-label">TRAINERS</div>
+  </div>
+  <div class="stat-card stat-red">
+    <div class="stat-icon">₹</div>
+    <div class="stat-value">₹<%= Number(monthlyRevenue).toLocaleString('en-IN') %></div>
+    <div class="stat-label">THIS MONTH'S REVENUE</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📍</div>
+    <div class="stat-value"><%= todayVisits %></div>
+    <div class="stat-label">TODAY'S CHECK-INS</div>
+  </div>
+  <div class="stat-card <%= equipmentNeedingRepair > 0 ? 'stat-warn' : '' %>">
+    <div class="stat-icon">⚙️</div>
+    <div class="stat-value"><%= equipmentNeedingRepair %></div>
+    <div class="stat-label">EQUIPMENT NEEDING REPAIR</div>
+  </div>
+  <div class="stat-card <%= expiringCount > 0 ? 'stat-warn' : '' %>">
+    <div class="stat-icon">⏰</div>
+    <div class="stat-value"><%= expiringCount %></div>
+    <div class="stat-label">MEMBERSHIPS EXPIRING SOON</div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <!-- Recent Members -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">RECENT MEMBERS</div>
+      <a href="/members/add" class="btn-sm">+ ADD</a>
+    </div>
+    <table class="table">
+      <thead><tr><th>NAME</th><th>EMAIL</th><th>JOINED</th><th>STATUS</th></tr></thead>
+      <tbody>
+        <% recentMembers.forEach(m => { %>
+        <tr>
+          <td><strong><%= m.first_name %> <%= m.last_name %></strong></td>
+          <td class="text-muted"><%= m.email %></td>
+          <td><%= new Date(m.join_date).toLocaleDateString('en-IN') %></td>
+          <td><span class="badge badge-<%= m.status.toLowerCase() %>"><%= m.status %></span></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <a href="/members" class="card-link">View all members →</a>
+  </div>
+
+  <!-- Recent Payments -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">RECENT PAYMENTS</div>
+      <a href="/payments" class="btn-sm">VIEW ALL</a>
+    </div>
+    <table class="table">
+      <thead><tr><th>MEMBER</th><th>TYPE</th><th>AMOUNT</th><th>METHOD</th></tr></thead>
+      <tbody>
+        <% recentPayments.forEach(p => { %>
+        <tr>
+          <td><strong><%= p.member_name %></strong></td>
+          <td class="text-muted"><%= p.payment_type %></td>
+          <td class="text-red"><strong>₹<%= Number(p.amount).toLocaleString('en-IN') %></strong></td>
+          <td><%= p.payment_method %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <a href="/payments" class="card-link">View all payments →</a>
+  </div>
+
+  <!-- Upcoming Sessions -->
+  <div class="card card-full">
+    <div class="card-header">
+      <div class="card-title">UPCOMING WORKOUT SESSIONS</div>
+    </div>
+    <% if (upcomingSessions.length === 0) { %>
+      <div class="empty-state">No upcoming sessions scheduled.</div>
+    <% } else { %>
+    <table class="table">
+      <thead><tr><th>DATE</th><th>TIME</th><th>MEMBER</th><th>TRAINER</th><th>TYPE</th><th>STATUS</th></tr></thead>
+      <tbody>
+        <% upcomingSessions.forEach(s => { %>
+        <tr>
+          <td><%= new Date(s.session_date).toLocaleDateString('en-IN') %></td>
+          <td><%= s.session_time %></td>
+          <td><strong><%= s.member_name %></strong></td>
+          <td><%= s.trainer_name %></td>
+          <td><%= s.session_type %></td>
+          <td><span class="badge badge-<%= s.status.toLowerCase().replace(' ','-') %>"><%= s.status %></span></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

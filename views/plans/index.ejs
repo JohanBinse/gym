@@ -1,0 +1,22 @@
+<%- include('../partials/header', {active:'plans', title:'Membership Plans'}) %>
+<div class="page-header">
+  <div><div class="page-title">MEMBERSHIP PLANS</div><div class="page-sub">Manage subscription packages</div></div>
+  <a href="/plans/add" class="btn-primary">+ ADD PLAN</a>
+</div>
+
+<div class="plans-grid">
+  <% plans.forEach(p => { %>
+  <div class="plan-card <%= !p.is_active ? 'plan-inactive' : '' %>">
+    <div class="plan-name"><%= p.plan_name %></div>
+    <div class="plan-price">₹<%= Number(p.price).toLocaleString('en-IN') %></div>
+    <div class="plan-duration"><%= p.duration_months %> month<%= p.duration_months !== 1 ? 's' : '' %></div>
+    <div class="plan-desc"><%= p.description || '—' %></div>
+    <div class="plan-footer">
+      <span class="badge badge-<%= p.is_active ? 'active' : 'inactive' %>"><%= p.is_active ? 'ACTIVE' : 'INACTIVE' %></span>
+      <span class="text-muted"><%= p.member_count %> members</span>
+      <a href="/plans/<%= p.plan_id %>/edit" class="btn-sm">EDIT</a>
+    </div>
+  </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

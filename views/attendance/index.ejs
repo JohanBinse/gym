@@ -1,0 +1,91 @@
+<%- include('../partials/header', {active:'attendance', title:'Attendance'}) %>
+<div class="page-header">
+  <div><div class="page-title">ATTENDANCE</div><div class="page-sub">Check-in / Check-out log</div></div>
+</div>
+
+<div class="attendance-top">
+  <!-- Check-in Form -->
+  <div class="card check-card">
+    <div class="card-title" style="margin-bottom:1.2rem;">⚡ MEMBER CHECK-IN</div>
+    <form action="/attendance/checkin" method="POST">
+      <div class="form-group">
+        <label class="form-label">SELECT MEMBER</label>
+        <select name="member_id" class="form-input" required>
+          <option value="">— Choose member —</option>
+          <% members.forEach(m => { %>
+            <option value="<%= m.member_id %>"><%= m.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%">CHECK IN NOW</button>
+    </form>
+  </div>
+
+  <!-- Date Filter -->
+  <div class="card check-card">
+    <div class="card-title" style="margin-bottom:1.2rem;">📅 FILTER BY DATE</div>
+    <form method="GET">
+      <div class="form-group">
+        <label class="form-label">DATE</label>
+        <input type="date" name="date" value="<%= date %>" class="form-input">
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%">VIEW RECORDS</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">ATTENDANCE LOG — <%= new Date(date + 'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) %></div>
+    <div class="text-muted"><%= records.length %> records</div>
+  </div>
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>MEMBER</th><th>CHECK IN</th><th>CHECK OUT</th><th>DURATION</th><th>ACTION</th></tr>
+    </thead>
+    <tbody>
+      <% records.forEach((r, i) => { %>
+      <tr>
+        <td class="text-muted"><%= i+1 %></td>
+        <td>
+          <div class="member-name-cell">
+            <div class="avatar-sm"><%= r.member_name.charAt(0) %></div>
+            <div>
+              <strong><%= r.member_name %></strong>
+              <div class="text-muted text-xs"><%= r.email %></div>
+            </div>
+          </div>
+        </td>
+        <td><%= new Date(r.check_in).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}) %></td>
+        <td>
+          <% if (r.check_out) { %>
+            <%= new Date(r.check_out).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}) %>
+          <% } else { %>
+            <span class="badge badge-active">IN GYM</span>
+          <% } %>
+        </td>
+        <td>
+          <% if (r.duration_minutes) { %>
+            <span class="text-red"><strong><%= r.duration_minutes %> min</strong></span>
+          <% } else { %>
+            <span class="text-muted">—</span>
+          <% } %>
+        </td>
+        <td>
+          <% if (!r.check_out) { %>
+            <form action="/attendance/checkout/<%= r.attendance_id %>" method="POST" style="display:inline">
+              <button type="submit" class="btn-sm">CHECK OUT</button>
+            </form>
+          <% } else { %>
+            <span class="text-muted">Done</span>
+          <% } %>
+        </td>
+      </tr>
+      <% }) %>
+      <% if (records.length === 0) { %>
+        <tr><td colspan="6" class="empty-state">No attendance records for this date.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>
